@@ -1,0 +1,3 @@
+interface:
+  display_name: "Write for Consumer"
+  short_description: "Keep UI copy, docs, and prompts strictly in the reader's world without leaking code or internals"

@@ -1,6 +1,6 @@
 {
   "name": "filipe-skills",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Portable, repo-agnostic agent skills for real engineering: adversarial design councils, evidence-backed pull requests, proof-gated reviews, and skill authoring.",
   "author": {
     "name": "Paulo Filipe Moreira da Silva",
@@ -21,6 +21,7 @@
     "./skills/council",
     "./skills/review-pr",
     "./skills/ship-pr",
+    "./skills/write-for-consumer",
     "./skills/write-skill"
   ]
 }

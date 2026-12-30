@@ -36,9 +36,19 @@ Structure the PR simplest-first (see [`references/template.md`](references/templ
 4. **Review focus:** rejected trade-offs, subtle boundaries, or open questions only. Omit if none.
 5. **Testing:** one item per claim with the exact command or steps, status, and proving capture right beside it. For non-visual edits to UI files, state `No visual change: <reason>`.
 6. **Models (optional):** include only when the repository's template or the user requests AI attribution; use only harness- or brief-reported values and never guess.
-7. **Development friction (collapsed):** jot friction live during work into an ignored file so long sessions do not lose it; include `<details><summary>Development friction</summary>` with **Repository and workflow** and **Local setup** lists (one concrete account per problem, worst first, evident cause, no suggested fixes or review-round counts). Omit the block when no genuine friction occurred unless the repository's template requires it.
+7. **Development friction (collapsed):** keep the whole block collapsed under `<details><summary>Development friction</summary>...</details>` so reviewers stay focused on the change while later cross-PR analysis has full context. Jot notes live during work in an ignored file (a long session or compaction forgets them), then move them into the PR before review. Do no research to fill it; answer from your own work:
+   - What did you do twice or throw away, and why?
+   - Which wrong path did you take, and what misled you?
+   - What information was missing, wrong, contradictory, or hard to find?
+   - Which instruction, check, or tool forced a useless step?
+   - What did you wait for, or what review finding could have been caught earlier?
+   - What did you discover that the next agent will have to discover again?
 
-Open as a draft with `gh pr create --draft --body-file <file>` (adding `--attach` for media per [`references/evidence.md`](references/evidence.md)). Reload the PR and confirm every attachment renders cleanly.
+   Write one account per problem, worst first, with no filler: what happened, where, and the evident cause (skip review round counts and suggested fixes). Keep the two lists—**Repository and workflow**, and **Local setup** for what another machine would not meet—and write `None.` in a list with none:
+
+   > - **A new lint rule failed CI after passing locally.** I ran only the rule's own unit test, and CI failed on the manifest check because every rule must also be registered in the check index. Cause: the one test file I ran did not cover registration.
+
+Open as a draft with `gh pr create --draft --body-file <file>` (adding `--attach` for media per [`references/evidence.md`](references/evidence.md)). Reload the PR and confirm every attachment renders cleanly. Where the active harness supports task or thread titles, prefix the title with `#<PR number>` after opening.
 
 ## 4. Autonomous review-to-ready loop
 

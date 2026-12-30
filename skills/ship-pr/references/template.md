@@ -47,7 +47,7 @@ One-way door: migrations, persisted schemas/identifiers, wire contracts, auth bo
 <details>
 <summary>Development friction</summary>
 
-<!-- Include when genuine friction occurred during work (or when the repo template requires it). Jot notes live in an ignored file; one account per problem, worst first: what happened, where, and evident cause. No suggested fixes or review round counts. Write "None." in an empty list. -->
+<!-- Jot notes live in an ignored file during work, then move them here before review. One account per problem, worst first: what happened, where, and evident cause (no suggested fixes, no review round counts). Write "None." in a list with none. -->
 
 **Repository and workflow**
 

@@ -21,7 +21,7 @@ Read [`references/posting.md`](references/posting.md) when publishing review rou
 
 - **Evidence & visual inspection:** verify captures match the current head (`git diff --stat <capture-sha> HEAD -- <screen-files>`) and cover every touched UI surface. Inspect attached media directly—flag changes cut off below the fold, clipping, overlap, safe-area or keyboard defects, mismatched before/after states, or motion PRs missing a slow-motion clip.
 - **Acceptance criteria:** verify every observable requirement in the linked issue or spec (proof: failing test, local integration run, or app capture).
-- **Spec fidelity:** flag contradictions with primary requirements or invented scope restrictions not justified by the spec.
+- **Spec fidelity & consumer copy:** flag contradictions with primary requirements, invented scope restrictions not justified by the spec, or user-facing/UI/model text leaking internal machinery, code identifiers, file paths, issue numbers, changelogs, or process residue (apply `write-for-consumer` if installed).
 
 ## 3. Standards pass
 
@@ -34,6 +34,7 @@ Repository-documented standards take precedence. Apply these universal engineeri
 - **Necessity:** flag options no caller sets, unreachable branches, single-caller renaming wrappers, speculative compatibility layers, or duplicates of existing helpers.
 - **Tests & negative controls:** flag removed or weakened assertions, change-detector tests, mock-heavy UI mirrors that cannot catch layout or runtime bugs, or any new guard/validator/refusal lacking a failing test on invalid input.
 - **Scale, cost & root cause:** flag unbounded queries (`O(all history)` or N+1 loops), write/index/fan-out amplification, bundle or memory regressions, additive band-aids over a weaker primitive, or patching one caller while leaving the bug copyable.
+- **Cheating on suppressions and boundaries:** flag vacuous lint/typecheck disable reasons, ordinary comments disguised as structural annotations, or unrelated side effects stuffed into primitive modules (proof: quoted diff line vs documented rule).
 
 ## 4. Findings, proof, and anti-sycophancy
 
@@ -41,7 +42,7 @@ Every finding must include: `path`, `line` (and `side: "LEFT"` for deleted lines
 
 - **What counts as proof:** a failing behavioral test or scratch repro script, integration output, visual capture, or command output proving a standards/scale breach (`git grep` showing duplicates or zero callers, mutation leaving tests green, `wc -l`, or measured latency/I/O/size growth).
 - **Symmetry (anti-sycophancy):** requesting to add or keep code or a test requires proving the concrete failure mode at the right boundary; requesting to delete requires proving low signal or remaining coverage.
-- **Drop unproven remarks:** leave out style preferences, wording nitpicks, alternative refactors without measured gain, and hypothetical risks. File base-existing bugs not copied or newly reached as separate issues.
+- **Drop unproven remarks:** leave out style preferences, wording nitpicks, alternative refactors without measured gain, and hypothetical risks. File base-existing bugs not copied or newly reached as separate issues. You may add to your final report, from memory, friction you felt during your own review.
 
 ## 5. Rounds and answering findings
 
