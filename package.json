@@ -1,0 +1,21 @@
+{
+  "name": "filipe-skills",
+  "private": true,
+  "type": "module",
+  "description": "Portable, repo-agnostic agent skills for real engineering workflows",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/filipemsilv4/skills"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "check": "node scripts/check.mjs",
+    "test": "npm run check && node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
+}

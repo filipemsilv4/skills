@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ship PR"
+  short_description: "Open evidence-backed PRs, run independent review until CLEAR, and ready without merging"

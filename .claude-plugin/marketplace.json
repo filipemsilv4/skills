@@ -1,0 +1,23 @@
+{
+  "name": "filipemsilv4",
+  "owner": {
+    "name": "Paulo Filipe Moreira da Silva",
+    "url": "https://github.com/filipemsilv4"
+  },
+  "description": "Portable, repo-agnostic agent skills for high-rigor engineering workflows.",
+  "plugins": [
+    {
+      "name": "filipe-skills",
+      "source": "./",
+      "description": "Portable, repo-agnostic agent skills for adversarial design councils, evidence-backed pull requests, proof-gated reviews, and skill authoring.",
+      "category": "engineering",
+      "keywords": [
+        "engineering",
+        "skills",
+        "code-review",
+        "pull-request",
+        "design-council"
+      ]
+    }
+  ]
+}
