@@ -33,7 +33,7 @@ One-way door: migrations, persisted schemas/identifiers, wire contracts, auth bo
 
 <!-- One entry per claim: exact command or steps, status (passed / failed / blocked / not tested), and behavior covered. Place captures beside the claim they prove. For non-visual UI edits, add "No visual change: <reason>". -->
 
-- `At <sha>` — <command or steps> (`passed`): <behavior proved>.
+- `At <sha>`: <command or steps> (`passed`), covering <behavior proved>.
 
   <details>
   <summary>Output</summary>
@@ -67,5 +67,5 @@ Include `## Models` only when the repository's template or the user explicitly r
 ```markdown
 ## Models
 
-- `<provider>/<model>` (`<effort>`) — implementation (never list reviewers here; reviewers sign their own comments).
+- `<provider>/<model>` (`<effort>`): implementation (never list reviewers here; reviewers sign their own comments).
 ```

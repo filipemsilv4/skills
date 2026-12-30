@@ -42,11 +42,11 @@ node <skill-dir>/scripts/review-posts.mjs status <pr>
 When `scripts/review-posts.mjs` cannot run (GitLab, Bitbucket, local branch review, or no Node/`gh`), output a single structured Markdown review keeping the exact same proof bar:
 
 ```markdown
-## Review Round <N> — <CLEAR | X BLOCKING>
+## Review Round <N>: <CLEAR | X BLOCKING>
 
 > Written by an AI agent (<model>, <effort>). Scope: `<base>..<head>`.
 
-### [<SEVERITY> · <axis>] <path>:<line> — <One-sentence consequence>
+### [<SEVERITY> · <axis>] <path>:<line>: <One-sentence consequence>
 
 <Mechanism and concrete failing case in 2–3 sentences.>
 

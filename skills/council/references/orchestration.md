@@ -4,7 +4,7 @@ Load this reference when preparing Round 1 or Round 2+ councilor briefs or mappi
 
 ## Harness mapping
 
-State the capability required—fresh context, read-only, exact model and effort—and map it to the active harness:
+State the capability required (fresh context, read-only, exact model and effort) and map it to the active harness:
 
 | Harness | Isolated councilor primitive | Notes |
 | --- | --- | --- |
@@ -37,7 +37,7 @@ You are Councilor <N> (model: <provider>/<model>, effort: <effort>) in **Round 1
 - <assumption, bound, or upstream suggestion>
 
 ## Optional secondary attack emphasis
-<dimension — never an exclusive lane>
+<dimension (never an exclusive lane)>
 
 Return:
 1. Proposed design and invariants
@@ -61,9 +61,9 @@ You are Councilor <N> (model: <provider>/<model>, effort: <effort>) in **Round <
 - <fact + source>
 
 ## Flat audit ledger
-### L1 — <topic>
+### L1: <topic>
 - <positions, conflicts, asserted constraints, coordinator position>
 
-### L2 — <topic>
+### L2: <topic>
 - <...>
 ```

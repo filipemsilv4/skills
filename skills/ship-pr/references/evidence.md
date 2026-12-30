@@ -46,6 +46,6 @@ gh pr create --draft \
 ```
 
 - **Videos:** GitHub ignores alt text on video attachments; describe each clip in prose and place each attached video on its own line under `Before` / `After` so GitHub renders an inline player.
-- **Partial upload failure recovery:** if one attachment fails during `gh pr create --attach`, `gh` still creates the PR, prints its URL, and exits non-zero. Recover with `gh pr edit <pr> --attach <remaining-file>`—never rerun `gh pr create`.
+- **Partial upload failure recovery:** if one attachment fails during `gh pr create --attach`, `gh` still creates the PR, prints its URL, and exits non-zero. Recover with `gh pr edit <pr> --attach <remaining-file>`; never rerun `gh pr create`.
 - **Missing `--attach` flag:** if the installed `gh` version does not support `--attach`, state clearly that media was not uploaded, give the local sanitized file paths, and ask the user to upgrade `gh` or drop the files into the GitHub PR editor. Never commit temporary media to git.
 - **Sanitize before uploading:** GitHub PR attachments cannot be deleted once uploaded. Confirm zero secrets, tokens, private URLs, or personal data in every frame before running `--attach`.

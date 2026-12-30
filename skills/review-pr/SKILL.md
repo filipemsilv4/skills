@@ -5,7 +5,7 @@ description: Review a pull request or branch in two passes (spec and engineering
 
 # Review a pull request
 
-One fresh independent reviewer executes both passes—**spec** and **standards**—in a single read of the change.
+One fresh independent reviewer executes both passes (**spec** and **standards**) in a single read of the change.
 
 **A finding exists only when a run proves it.** Reading shows where to look; a command proves the defect. Every posted finding blocks merge, so drop any remark no run proves.
 
@@ -19,7 +19,7 @@ Read [`references/posting.md`](references/posting.md) when publishing review rou
 
 ## 2. Spec pass
 
-- **Evidence & visual inspection:** verify captures match the current head (`git diff --stat <capture-sha> HEAD -- <screen-files>`) and cover every touched UI surface. Inspect attached media directly—flag changes cut off below the fold, clipping, overlap, safe-area or keyboard defects, mismatched before/after states, or motion PRs missing a slow-motion clip.
+- **Evidence & visual inspection:** verify captures match the current head (`git diff --stat <capture-sha> HEAD -- <screen-files>`) and cover every touched UI surface. Inspect attached media directly. Flag changes cut off below the fold, clipping, overlap, safe-area or keyboard defects, mismatched before/after states, or motion PRs missing a slow-motion clip.
 - **Acceptance criteria:** verify every observable requirement in the linked issue or spec (proof: failing test, local integration run, or app capture).
 - **Spec fidelity & consumer copy:** flag contradictions with primary requirements, invented scope restrictions not justified by the spec, or user-facing/UI/model text leaking internal machinery, code identifiers, file paths, issue numbers, changelogs, or process residue (apply `write-for-consumer` if installed).
 
@@ -49,7 +49,7 @@ Every finding must include: `path`, `line` (and `side: "LEFT"` for deleted lines
 - **Round 1:** review the full diff across both passes. A clean Round 1 still posts `CLEAR` and needs no rerun. Clean rebases preserving canonical `patch_id` carry over the review (CI must still pass on the new head).
 - **Later rounds:** rerun each fixed finding's proof on the new head, inspect fix commits for regressions, and flag bloat added for earlier findings; skip unchanged code.
 - **Recurring finding:** if the same defect class returns twice, settle it repo-wide with a type or static check before patching again.
-- **Answering findings (implementer):** rerun each finding's proof before replying—`fixed` (with commit SHA + rerun proof, plus PR capture link for visual fixes), `followup` (with issue number), or `declined` (with disproving command or authority). Prefer a smaller or deletive root fix over piling on defensive branches or mocks; decline with proof rather than adding low-signal code to appease a reviewer. Only the reviewer posts `reopened` when a fix is incomplete.
+- **Answering findings (implementer):** rerun each finding's proof before replying: `fixed` (with commit SHA + rerun proof, plus PR capture link for visual fixes), `followup` (with issue number), or `declined` (with disproving command or authority). Prefer a smaller or deletive root fix over piling on defensive branches or mocks; decline with proof rather than adding low-signal code to appease a reviewer. Only the reviewer posts `reopened` when a fix is incomplete.
 
 ## 6. Briefing an independent reviewer
 

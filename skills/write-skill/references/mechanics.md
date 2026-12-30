@@ -21,7 +21,7 @@ Choose between the two modes explicitly:
 Split one skill into two only when the boundary earns the extra load:
 
 - **Split by sequence** when visible post-completion steps consistently tempt the agent to rush an earlier step and sharpening the completion criterion failed. Hiding later steps works only across a real context boundary (a handoff or fresh subagent).
-- **Split by invocation** when a sub-workflow has a distinct trigger word users invoke independently or another skill must call it. Never split a helper format into its own skill if installing one half without the other breaks the workflow—keep it in `references/` instead.
+- **Split by invocation** when a sub-workflow has a distinct trigger word users invoke independently or another skill must call it. Never split a helper format into its own skill if installing one half without the other breaks the workflow; keep it in `references/` instead.
 - **Router skills:** if user-invoked skills multiply past easy recall, add one user-invoked router skill listing when to type each name. Remember a router can only advise; it cannot invoke user-only skills on the user's behalf.
 
 ## Frontmatter and folder layout

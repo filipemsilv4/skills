@@ -17,7 +17,7 @@ Strip these five classes from UI copy, notifications, help text, public docs, an
 - **Embedded changelogs:** "now also…", "no longer…", "was changed to…", "previously…". State how things work today in present tense.
 - **Process residue:** "per review", "as discussed", "fixed in round 2", or agent/session names.
 
-Put issue numbers, file paths, changelogs, and implementation rationale in **issues, commit messages, and pull requests**—never inside text read by a user or model.
+Put issue numbers, file paths, changelogs, and implementation rationale in **issues, commit messages, and pull requests**, never inside text read by a user or model.
 
 ## Interface and UI copy
 
@@ -27,7 +27,7 @@ The default is **no text**. Add words only when the person cannot act without th
 - Keep a list row's secondary line to **live data only**: a date, a count, or a state.
 - Make every button a concrete verb.
 - Keep an empty state to one short line and at most one primary action.
-- Make an error state name what failed and offer the next action—never dump stack traces, internal error codes, or backend component names.
+- Make an error state name what failed and offer the next action. Never dump stack traces, internal error codes, or backend component names.
 - Explain privacy, permissions, or side effects only at the exact moment the person makes a decision about them.
 - Before asking for review, look at the rendered screen and delete every word the interface works without.
 

@@ -19,7 +19,7 @@ Keep intentional platform-specific presentation twins; consolidate duplicated bu
 
 ## Test pruning
 
-- **Protect invariants, never files:** any test file can be trimmed or deleted when its cases are redundant or low-signal—including security, migration, and regression suites—provided every enforced rule and real invariant stays proved elsewhere. Check rule/CI references before trimming a cited test file.
+- **Protect invariants, never files:** any test file can be trimmed or deleted when its cases are redundant or low-signal (including security, migration, and regression suites), provided every enforced rule and real invariant stays proved elsewhere. Check rule/CI references before trimming a cited test file.
 - **High-confidence cuts:**
   - Mock-heavy UI/DOM mirrors asserting props, styles, or mocked callbacks instead of observable behavior.
   - Copy, constant, or type change-detectors that fail on harmless renames without catching real bugs.

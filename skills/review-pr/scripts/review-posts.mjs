@@ -1114,7 +1114,7 @@ export function status(exec, pr) {
       latest.patchId === currentPatchId
     ) {
       state = "clear_rebased";
-      detail = `Round ${latest.round} CLEAR carried over via matching patch_id (same patch, different base — CI must still pass on ${pull.headRefOid.slice(0, 7)}).`;
+      detail = `Round ${latest.round} CLEAR carried over via matching patch_id (same patch, different base; CI must still pass on ${pull.headRefOid.slice(0, 7)}).`;
     } else {
       state = "stale";
       detail = `Round ${latest.round} reviewed ${latest.head.slice(0, 7)}, but PR head is now ${pull.headRefOid.slice(0, 7)} (re-review needed).`;

@@ -21,7 +21,7 @@ Before writing or pushing:
 
 - Prove every behavioral claim with concrete output or captures tied to a commit SHA (`At <sha>`).
 - For modified UI or user-visible behavior, capture a runnable **before** state (from the PR base branch) alongside **after** under matching viewport, device, locale, theme, and seeded state. New screens need no before capture.
-- Store captures and friction notes outside the working tree (`/tmp/pr-evidence/<slug>/`) or in a gitignored path—never commit temporary evidence unless requested as a test fixture.
+- Store captures and friction notes outside the working tree (`/tmp/pr-evidence/<slug>/`) or in a gitignored path. Never commit temporary evidence unless requested as a test fixture.
 - Account for every affected surface honestly: responsive web does not prove native mobile, bundle compilation does not prove a running app, simulators do not prove physical devices, and mocks do not prove live auth or external APIs.
 - Use synthetic data only. Label every verification check `passed`, `failed`, `blocked`, or `not tested`, and keep failure evidence when something is blocked.
 - Inspect every screenshot and recording frame before uploading: confirm modified areas are visible (not cut off below the fold), free of clipping, overlap, safe-area, or keyboard defects, and sanitized (no tokens, secrets, private emails, or customer data).
@@ -44,7 +44,7 @@ Structure the PR simplest-first (see [`references/template.md`](references/templ
    - What did you wait for, or what review finding could have been caught earlier?
    - What did you discover that the next agent will have to discover again?
 
-   Write one account per problem, worst first, with no filler: what happened, where, and the evident cause (skip review round counts and suggested fixes). Keep the two lists—**Repository and workflow**, and **Local setup** for what another machine would not meet—and write `None.` in a list with none:
+   Write one account per problem, worst first, with no filler: what happened, where, and the evident cause (skip review round counts and suggested fixes). Keep the two lists (**Repository and workflow**, and **Local setup** for what another machine would not meet), and write `None.` in a list with none:
 
    > - **A new lint rule failed CI after passing locally.** I ran only the rule's own unit test, and CI failed on the manifest check because every rule must also be registered in the check index. Cause: the one test file I ran did not cover registration.
 
@@ -52,7 +52,7 @@ Open as a draft with `gh pr create --draft --body-file <file>` (adding `--attach
 
 ## 4. Autonomous review-to-ready loop
 
-Opening a draft PR authorizes and requires running the independent review cycle immediately—do not pause after opening to wait for permission to review. Hold as **draft** with a `do not merge` note only when an open owner decision blocks progress or the user explicitly asked for a draft.
+Opening a draft PR authorizes and requires running the independent review cycle immediately; do not pause after opening to wait for permission to review. Hold as **draft** with a `do not merge` note only when an open owner decision blocks progress or the user explicitly asked for a draft.
 
 1. **Run independent review:** invoke `review-pr` in a fresh, isolated reviewer context (never self-review as `CLEAR`). If `review-pr` is not installed, launch a fresh read-only reviewer covering spec and standards with proof-gated blocking findings and zero edits. If the active harness cannot spawn an independent reviewer, keep the PR in **draft** and state explicitly that independent review did not run.
 2. **Fix and re-verify:** address every blocking finding, rerun each finding's proof, reply and resolve every thread, and run fresh review rounds until `CLEAR`.
@@ -63,4 +63,4 @@ Opening a draft PR authorizes and requires running the independent review cycle 
 
 - **Default (`return-ready`):** hand back the merge-ready PR without merging.
 - **Explicit merge authority (`merge-when-green`):** merge only when the user explicitly granted merge permission for this exact PR scope. Revoke back to `return-ready` automatically if scope expands materially (new public surface, schema/migration, security boundary, dependency, or architectural shift).
-- **Child agent reporting:** when running as a delegated subagent, report back only on terminal states (merge-ready, merged, failed) or actionable blockers—never send periodic waiting heartbeats.
+- **Child agent reporting:** when running as a delegated subagent, report back only on terminal states (merge-ready, merged, failed) or actionable blockers. Never send periodic waiting heartbeats.
