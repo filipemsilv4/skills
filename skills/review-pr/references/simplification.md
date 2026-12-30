@@ -12,7 +12,7 @@ Inspect the repository using its own source directories and tooling:
      | grep -viE '_generated|generated|fixture|(^|/)tests?/|\.(test|spec)\.' \
      | xargs wc -l | sort -rn | awk '$1 > 1000 && $2 != "total"'
    ```
-2. **Complexity suppressions:** `git grep -nE '(eslint|oxlint|biome|rubocop|pylint|clippy).*disable.*complex'`
+2. **Complexity suppressions:** `git grep -niE '((eslint|oxlint|biome|rubocop|pylint)[^[:cntrl:]]*disable|allow\(clippy::)[^[:cntrl:]]*complex'`
 3. **Dead exports and unused files:** run the repository's dead-code tool (such as `knip`, `ts-prune`, `vulture`, or compiler unused-code checks) and confirm zero callers with `git grep -nw <symbol>`.
 
 Keep intentional platform-specific presentation twins; consolidate duplicated business logic. Delete obsolete code, tests, and docs together.

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 export const MARKER_OPENING = "<!-- agent-review ";
@@ -158,7 +158,7 @@ export function findingBody(round, entry) {
     proofBlock(entry.proof, `**Expected:** ${entry.proof.expected}`),
   ];
   if (entry.suggestion) {
-    parts.push(["```suggestion", ...entry.suggestion, "```"].join("\n"));
+    parts.push(fenced("suggestion", entry.suggestion.join("\n")));
   }
   if (entry.fix) {
     parts.push(`**Fix:** ${entry.fix}`);
@@ -330,10 +330,9 @@ export function validateRound(input) {
   const reviewer = validateAgent(input.reviewer, "reviewer", true);
   const base =
     input.base !== undefined ? requireNonEmptyString(input.base, "base") : undefined;
-  const head =
-    input.head !== undefined ? requireNonEmptyString(input.head, "head") : undefined;
+  const head = requireNonEmptyString(input.head, "head");
   if (base && !SHA_RE.test(base)) throw new Error("Invalid input: base must be a commit SHA.");
-  if (head && !SHA_RE.test(head)) throw new Error("Invalid input: head must be a commit SHA.");
+  if (!SHA_RE.test(head)) throw new Error("Invalid input: head must be a commit SHA.");
   if (!Array.isArray(input.findings)) {
     throw new Error("Invalid input: findings must be an array.");
   }
@@ -414,7 +413,7 @@ export function validateRound(input) {
     round,
     reviewer,
     ...(base ? { base } : {}),
-    ...(head ? { head } : {}),
+    head,
     findings,
   };
 }
@@ -637,6 +636,14 @@ export function isTrustedReview(review, viewerLogin) {
   return TRUSTED_ASSOCIATIONS.has(review.authorAssociation ?? "");
 }
 
+export function isTrustedComment(comment, viewerLogin) {
+  const login = comment.user?.login;
+  if (viewerLogin && login && login.toLowerCase() === viewerLogin.toLowerCase()) {
+    return true;
+  }
+  return TRUSTED_ASSOCIATIONS.has(comment.author_association ?? "");
+}
+
 function getContext(exec) {
   const repo = runGhText(exec, [
     "repo",
@@ -683,9 +690,9 @@ function getReviewsAndThreads(exec, repo, pr) {
       "graphql",
       "-f",
       `query=${REVIEWS_AND_THREADS_QUERY}`,
-      "-F",
+      "-f",
       `owner=${owner}`,
-      "-F",
+      "-f",
       `name=${name}`,
       "-F",
       `pr=${Number(pr)}`,
@@ -878,7 +885,7 @@ export function post(exec, pr, input, options = {}) {
   const { reviews, threads } = getReviewsAndThreads(exec, context.repo, pr);
   const { trusted } = partitionSummaryReviews(reviews, context.viewerLogin);
 
-  const head = round.head ?? pull.headRefOid;
+  const head = round.head;
   const previousTrustedHead = trusted.at(-1)?.head;
   const base = round.base ?? previousTrustedHead ?? pull.baseRefOid;
   const reviewerKey = encodeURIComponent(formatAgentLabel(round.reviewer));
@@ -895,9 +902,9 @@ export function post(exec, pr, input, options = {}) {
     if (needsLinking && !options.dryRun && existing.databaseId) {
       const posted = {
         ...round,
-        base,
+        base: existing.base ?? base,
         head,
-        patchId: computePatchId(exec, pull.baseRefOid, head),
+        patchId: existing.patchId ?? computePatchId(exec, pull.baseRefOid, head),
       };
       linkReviewFindings(exec, context, pr, existing.databaseId, posted);
       return [`Recovered finding links on existing round ${round.round}: ${existing.url}`];
@@ -1016,8 +1023,12 @@ export function reply(exec, pr, input, options = {}) {
   const { threads } = getReviewsAndThreads(exec, context.repo, pr);
   const comments = getPrComments(exec, context.repo, pr);
 
+  const trustedComments = comments.filter((comment) =>
+    isTrustedComment(comment, context.viewerLogin),
+  );
+
   const targets = parsed.replies.map((entry) => {
-    const root = comments
+    const root = trustedComments
       .filter((comment) => {
         const fields = readMarker(comment.body);
         return fields?.kind === "finding" && fields.id === entry.finding;
@@ -1152,6 +1163,8 @@ export function schemaText() {
       ),
       round: {
         round: 1,
+        head: "<full 40-char commit SHA that was reviewed>",
+        base: "<optional base commit SHA>",
         reviewer: {
           model: "<model name>",
           effort: "high",
@@ -1256,11 +1269,19 @@ export function main(argv, exec = defaultExec) {
   throw new Error(USAGE);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (process.argv[1]) {
+  let entryHref;
   try {
-    for (const line of main(process.argv.slice(2))) console.log(line);
-  } catch (error) {
-    console.error(error instanceof Error ? error.message : String(error));
-    process.exitCode = 1;
+    entryHref = pathToFileURL(realpathSync(process.argv[1])).href;
+  } catch {
+    entryHref = pathToFileURL(process.argv[1]).href;
+  }
+  if (import.meta.url === entryHref) {
+    try {
+      for (const line of main(process.argv.slice(2))) console.log(line);
+    } catch (error) {
+      console.error(error instanceof Error ? error.message : String(error));
+      process.exitCode = 1;
+    }
   }
 }
