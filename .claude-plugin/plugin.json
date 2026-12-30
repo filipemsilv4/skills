@@ -19,6 +19,7 @@
   ],
   "skills": [
     "./skills/council",
+    "./skills/review-pr",
     "./skills/ship-pr",
     "./skills/write-skill"
   ]

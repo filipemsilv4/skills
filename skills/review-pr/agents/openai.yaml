@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review PR"
+  short_description: "Proof-gated two-pass PR review with structured GitHub rounds and replies"
