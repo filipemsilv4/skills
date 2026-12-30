@@ -25,8 +25,6 @@ Every skill stands on its own. Install the full pack or pick one skill; none of 
 
 Choose **one** install method per harness. Installing both a plugin and `skills.sh` in the same harness loads every skill twice.
 
-> **Private repository note:** While this repository is private, install commands require authenticated GitHub access (`gh auth login` or configured SSH/HTTPS credentials with collaborator access).
-
 <details>
 <summary><strong>Claude Code (plugin)</strong></summary>
 
